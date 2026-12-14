@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine Ear · give your AI agent ears for your engine</title>
+<meta name="description" content="Free open-source tools and one prompt that let your AI agent listen to a phone recording of your engine, count every knock and name the part that makes it.">
+<meta property="og:title" content="Engine Ear · give your AI agent ears for your engine">
+<meta property="og:description" content="13 free tools, the method mechanics used before AI, and the full prompt.">
+<meta property="og:image" content="https://hoodiefade.github.io/engine-ear/cover.png">
+<meta property="og:url" content="https://hoodiefade.github.io/engine-ear/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hoodiefade.github.io/engine-ear/cover.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=geist:400,500,600,700|geist-mono:400,500,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F2EA; --card:#FFFFFF; --ink:#16141F; --ink2:#3A3468; --line:rgba(22,20,31,.09);
+  --orange:#FF6A1A; --violet:#6A5CFF; --blue:#2F7BFF; --teal:#0E9F8A; --pink:#E0458F;
+  --green:#14A05C; --red:#E5484D; --amber:#E89A0C;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(247,242,234,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;height:66px;gap:34px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:19px;letter-spacing:-.02em}
+.brand svg{width:30px;height:30px}
+nav .links{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--ink2)}
+nav .links a:hover{color:var(--ink)}
+nav .cta{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15.5px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(22,20,31,.22)}
+.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{height:38px;padding:0 16px;font-size:14px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:70px 0 90px}
+.blobs{position:absolute;inset:0;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px)}
+.blobs .b1{width:620px;height:620px;right:-60px;top:-140px;background:#FF8A3D;opacity:.55}
+.blobs .b2{width:560px;height:560px;right:330px;top:260px;background:#7B6CFF;opacity:.45}
+.blobs .b3{width:420px;height:420px;right:-120px;top:420px;background:#F05CA0;opacity:.38}
+.blobs .b4{width:380px;height:380px;left:-160px;top:-120px;background:#FFC37A;opacity:.35}
+.reeds{position:absolute;right:0;top:0;bottom:0;width:66%;pointer-events:none;
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.42) 0,rgba(255,255,255,.06) 13px,rgba(255,255,255,0) 22px,rgba(90,60,140,.05) 30px,rgba(255,255,255,.42) 32px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 610px;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink2);box-shadow:0 4px 14px rgba(60,40,120,.07)}
+.pill b{background:var(--violet);color:#fff;font-weight:600;font-size:12px;border-radius:999px;padding:3px 9px}
+h1{font-size:76px;line-height:.98;letter-spacing:-.045em;font-weight:650;margin:22px 0 22px}
+h1 em{font-style:normal;background:linear-gradient(92deg,var(--orange),#E8457A 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;line-height:1.45;color:var(--ink2);max-width:540px}
+.hero .actions{display:flex;gap:12px;margin:32px 0 38px}
+.built{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:500;color:var(--ink2)}
+.built span.l{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:10px;padding:6px 10px 6px 7px;color:var(--ink)}
+.built img,.built svg{width:20px;height:20px;border-radius:5px}
+
+/* agent window */
+.win{background:var(--card);border-radius:24px;border:1px solid rgba(22,20,31,.08);box-shadow:0 40px 90px rgba(70,40,130,.20),0 10px 30px rgba(70,40,130,.10);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-bottom:1px solid var(--line);background:linear-gradient(#fff,#FBF9F6)}
+.bar i{width:11px;height:11px;border-radius:50%;display:block}
+.bar .t{margin-left:12px;font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.bar .chip{margin-left:auto;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--green);background:#E6F6EE;border-radius:999px;padding:3px 10px}
+.chat{padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.u{align-self:flex-end;max-width:84%;background:#EFEBFF;border-radius:18px 18px 6px 18px;padding:12px 14px;font-size:15.5px;line-height:1.4}
+.file{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:9px;border:1px solid rgba(106,92,255,.18)}
+.file .ic{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--orange),#F04F7E);display:grid;place-items:center}
+.file .ic svg{width:20px;height:20px}
+.file b{font-family:var(--mono);font-size:13.5px;font-weight:600}
+.file small{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-left:auto}
+.steps{display:flex;flex-direction:column;gap:2px}
+.step{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:7px 4px;font-size:15px;opacity:.0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.step.on{opacity:1;transform:none}
+.step .st{width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+.step .st.spin{border:2px solid #DCD7FF;border-top-color:var(--violet);animation:spin .8s linear infinite}
+.step .st.ok{background:var(--green)}
+.step .st.ok svg{width:12px;height:12px}
+.step .v{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--violet)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scope{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#FCF8F2}
+.scope canvas{display:block;width:100%;height:178px}
+.scope .lab{position:absolute;left:10px;font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--ink2);background:rgba(255,255,255,.8);border-radius:6px;padding:1px 6px}
+.scope .rd{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.scope .rd span{font-family:var(--mono);font-size:12.5px;font-weight:600;background:#fff;border-radius:8px;padding:4px 9px;box-shadow:0 2px 8px rgba(60,40,120,.10)}
+.scope .rd span b{color:var(--orange)}
+.verdict{display:grid;grid-template-columns:5px 1fr auto;gap:14px;align-items:center;border-radius:14px;background:#FFF5F4;padding:14px 16px 14px 0;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.verdict.on{opacity:1;transform:none}
+.verdict .rb{background:var(--red);height:100%;border-radius:0 4px 4px 0}
+.verdict h4{font-size:21px;font-weight:650;letter-spacing:-.02em}
+.verdict p{font-size:14.5px;color:var(--ink2);line-height:1.35;margin-top:2px}
+.verdict .stop{font-size:13px;font-weight:650;color:#fff;background:var(--red);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.cap{font-size:13.5px;color:var(--ink2);margin-top:14px;padding-left:6px;display:flex;gap:8px;align-items:center}
+.cap svg{width:16px;height:16px;flex:none}
+
+/* sections */
+section{padding:110px 0 0}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;box-shadow:0 4px 14px rgba(60,40,120,.06)}
+.kick i{width:8px;height:8px;border-radius:50%}
+h2{font-size:54px;line-height:1.02;letter-spacing:-.04em;font-weight:650;margin:14px 0 18px;max-width:900px}
+.sub{font-size:19px;color:var(--ink2);max-width:760px;line-height:1.5}
+
+/* calculator */
+.calc{margin-top:44px;display:grid;grid-template-columns:420px 1fr;gap:22px}
+.panel{background:#fff;border-radius:22px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(70,40,130,.08);padding:26px}
+.panel h3{font-size:20px;font-weight:650;letter-spacing:-.02em;margin-bottom:18px}
+.field{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.field label{font-size:15.5px;font-weight:500}
+.field label small{display:block;font-size:13px;color:var(--ink2);font-weight:400}
+.field input{font-family:var(--mono);font-size:18px;font-weight:600;width:100%;height:46px;border-radius:12px;border:1.5px solid rgba(106,92,255,.25);background:#FAF8FF;padding:0 12px;color:var(--ink);outline:none}
+.field input:focus{border-color:var(--violet);background:#fff}
+.out{margin-top:16px;border-radius:16px;padding:18px;background:linear-gradient(135deg,#FFF1E6,#F4F0FF)}
+.out .n{font-family:var(--mono);font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.out .n small{font-size:16px;font-family:var(--sans);font-weight:500;letter-spacing:0;margin-left:8px}
+.out .m{font-size:16px;font-weight:600;margin-top:10px}
+.out .math{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin-top:6px}
+.orders{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ord{background:#fff;border-radius:18px;border:1.5px solid var(--line);padding:18px 18px 16px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.ord.hit{border-color:var(--c);box-shadow:0 14px 40px color-mix(in srgb,var(--c) 22%,transparent);transform:translateY(-2px)}
+.ord .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ord .rate{font-family:var(--mono);font-size:13px;font-weight:600;color:#fff;background:var(--c);border-radius:8px;padding:3px 9px}
+.ord h4{font-size:18px;font-weight:650;letter-spacing:-.015em}
+.ord p{font-size:14.5px;line-height:1.45}
+.ord p+p{margin-top:6px}
+.ord .chk{margin-top:10px;font-size:13.5px;color:var(--ink2);padding-top:10px;border-top:1px dashed var(--line)}
+.ord .chk b{color:var(--c);font-weight:600}
+.ord.wide{grid-column:span 2}
+.trap{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:#16141F;color:#fff;border-radius:22px;padding:26px 28px}
+.trap .ic{width:46px;height:46px;border-radius:12px;background:var(--amber);display:grid;place-items:center}
+.trap .ic svg{width:24px;height:24px}
+.trap h4{font-size:21px;font-weight:650;letter-spacing:-.02em;margin-bottom:6px}
+.trap p{font-size:16px;color:#E4E0FF;line-height:1.5}
+.trap a{color:#FFC48A;text-decoration:underline;text-underline-offset:3px}
+.pico{margin-top:14px;display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;font-size:15px}
+.pico .ic{width:42px;height:42px;border-radius:11px;background:#E8F1FF;display:grid;place-items:center;flex:none}
+.pico .ic svg{width:24px;height:24px}
+.pico a{color:var(--blue);font-weight:600}
+
+/* stack */
+.groups{margin-top:48px;display:flex;flex-direction:column;gap:34px}
+.gh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.gh .gi{width:42px;height:42px;border-radius:12px;background:var(--c);display:grid;place-items:center;box-shadow:0 8px 20px color-mix(in srgb,var(--c) 35%,transparent)}
+.gh .gi svg{width:22px;height:22px}
+.gh h3{font-size:26px;font-weight:650;letter-spacing:-.025em;color:var(--c)}
+.gh p{font-size:16px;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 8%,#fff),#fff 55%);border-radius:18px;border:1px solid var(--line);padding:18px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(70,40,130,.12);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.card .hd{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.logo{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;background:#F4F1EC;flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.logo svg{width:24px;height:24px}
+.logo.hf img{width:30px;height:28px;object-fit:contain}
+.card h4{font-size:17.5px;font-weight:650;letter-spacing:-.015em;line-height:1.15}
+.card .own{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.card p{font-size:14.5px;line-height:1.45;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:12px;font-weight:600;border-radius:7px;padding:3px 8px;background:color-mix(in srgb,var(--c) 12%,#fff);color:color-mix(in srgb,var(--c) 80%,#000)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.flow span{font-size:13.5px;font-weight:600;background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:10px;padding:6px 11px}
+.flow i{font-style:normal;color:var(--c);font-weight:700}
+.card .go{position:absolute;right:16px;top:18px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#F4F1EC;transition:background .2s}
+.card:hover .go{background:var(--c)}
+.card .go svg{width:14px;height:14px}
+.card:hover .go svg path{stroke:#fff}
+.scan{margin-top:18px;display:inline-flex;gap:8px;align-items:center;font-size:14.5px;font-weight:500;color:var(--green);background:#E6F6EE;border-radius:999px;padding:7px 14px}
+.scan svg{width:16px;height:16px}
+
+/* record */
+.rec{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rc{background:#fff;border-radius:20px;border:1px solid var(--line);padding:22px;position:relative;overflow:hidden}
+.rc .no{font-family:var(--mono);font-size:13px;font-weight:600;color:#fff;background:var(--c);border-radius:8px;padding:3px 9px;display:inline-block}
+.rc h4{font-size:22px;font-weight:650;letter-spacing:-.02em;margin:14px 0 6px}
+.rc p{font-size:15.5px;line-height:1.45}
+.rc .meter{margin-top:16px;height:46px;display:flex;align-items:center;gap:3px}
+.rc .meter i{flex:1;border-radius:3px;background:var(--c);opacity:.85}
+.safe{margin-top:14px;display:flex;gap:14px;align-items:center;background:#FFF6E5;border:1px solid #F7DDA6;border-radius:18px;padding:16px 20px;font-size:15.5px}
+.safe svg{width:24px;height:24px;flex:none}
+
+/* prompt */
+.pwin{margin-top:40px;background:#fff;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(70,40,130,.14);overflow:hidden}
+.pwin .bar{height:56px}
+.pwin .bar .t{font-size:14px;color:var(--ink)}
+.pwin .bar .btn{margin-left:auto}
+.ptext{padding:26px 30px 30px;font-family:var(--mono);font-size:14.5px;line-height:1.62;white-space:pre-wrap;color:var(--ink)}
+.ptext .h{color:var(--violet);font-weight:600}
+.ptext .r{color:#C2410C}
+.ptext .q{color:var(--teal)}
+.copied{background:var(--green)!important}
+.end{margin:110px 0 0;background:linear-gradient(120deg,#FF7A2E,#E8457A 50%,#6A5CFF);border-radius:28px;padding:56px;color:#fff;position:relative;overflow:hidden}
+.end h2{color:#fff;margin:0 0 12px;font-size:50px}
+.end p{font-size:19px;max-width:680px;color:#FFF3EC}
+footer{padding:60px 0 70px;font-size:14.5px;color:var(--ink2)}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+footer a{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(22,20,31,.25)}
+footer .src{display:flex;flex-direction:column;gap:5px}
+footer h5{font-size:14px;color:var(--ink);font-weight:650;margin-bottom:6px}
+
+@media (max-width:1060px){
+  .hero .wrap{grid-template-columns:1fr}
+  h1{font-size:58px}
+  .calc{grid-template-columns:1fr}
+  nav .links{display:none}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  h1{font-size:44px}
+  h2{font-size:38px}
+  .cards,.rec,.orders{grid-template-columns:1fr}
+  .ord.wide{grid-column:auto}
+  .end{padding:34px}
+  .end h2{font-size:36px}
+  footer .wrap{grid-template-columns:1fr}
+  .hero .actions{flex-direction:column}
+  .verdict{grid-template-columns:5px 1fr;row-gap:10px}
+  .verdict .stop{grid-column:2;justify-self:start}
+  .gh{flex-wrap:wrap}
+}
+/* 1200x630 link card, index.html?cover */
+body.cover{width:1200px;height:630px;overflow:hidden}
+body.cover nav,body.cover .built,body.cover .actions,body.cover .cap,body.cover section,body.cover footer{display:none}
+body.cover .hero{padding:0;height:630px;display:flex;align-items:center}
+body.cover .hero .wrap{grid-template-columns:1fr 560px;gap:44px;padding:0 48px;width:100%}
+body.cover h1{font-size:70px;margin:20px 0 20px}
+body.cover .lead{font-size:21px}
+body.cover .win{zoom:.86}
+body.cover .nick{display:flex}
+body.cover .step,body.cover .verdict{opacity:1!important;transform:none!important;transition:none!important}
+.nick{display:none;align-items:center;gap:10px;margin-top:30px;font-size:19px;font-weight:600}
+.nick svg{width:30px;height:30px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>if (location.search.includes('cover')) document.body.classList.add('cover');</script>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A1A"/><stop offset=".55" stop-color="#E8457A"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g)"/><path d="M6 16h3l2-6 3 13 3-17 3 14 2-4h4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Engine Ear
+    </a>
+    <div class="links"><a href="#method">How it hears</a><a href="#stack">The stack</a><a href="#record">Record it</a><a href="#prompt">The prompt</a></div>
+    <a class="btn dark small cta" href="#prompt">Get the prompt</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="blobs"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+  <div class="reeds"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><b>Free</b> Open-source, runs on your own computer</span>
+      <h1>Give your AI agent <em>ears</em> for your engine.</h1>
+      <p class="lead">Record 14 seconds on your phone. The agent measures every knock, matches it to the crank speed and names the part that makes it, the same way an NVH engineer does.</p>
+      <div class="actions">
+        <a class="btn dark" href="#prompt">Get the prompt
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn light" href="#stack">See the 13 tools</a>
+      </div>
+      <div class="nick"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#16141F"/><path d="M6 16h3l2-6 3 13 3-17 3 14 2-4h4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>@HoodieFade_</div>
+      <div class="built">Built on
+        <span class="l"><img src="logos/librosa.png" alt="">librosa</span>
+        <span class="l"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>AudioSet</span>
+        <span class="l"><img src="logos/LAION-AI.png" alt="">CLAP</span>
+        <span class="l"><img src="logos/hf.svg" alt="" style="object-fit:contain">Hugging Face</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="win">
+        <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span class="t">agent · engine-check</span><span class="chip">runs locally</span></div>
+        <div class="chat">
+          <div class="u">
+            <div class="file"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2l2-5 3 10 3-12 3 9 2-2h3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>engine.m4a</b><small>0:14</small></div>
+            It started knocking on a cold start. What is it, and can I still drive it?
+          </div>
+          <div class="steps" id="steps">
+            <div class="step"><span class="st"></span><span>Spectrogram, 40 Hz to 8 kHz</span><span class="v">96 bands</span></div>
+            <div class="step"><span class="st"></span><span>Find the hits in the 1 to 5 kHz band</span><span class="v">270 hits</span></div>
+            <div class="step"><span class="st"></span><span>Measure the rhythm</span><span class="v">54 ms apart</span></div>
+            <div class="step"><span class="st"></span><span>Match it to crank speed</span><span class="v">1 hit per turn</span></div>
+          </div>
+          <div class="scope">
+            <canvas id="spec"></canvas>
+            <span class="lab" style="top:8px">8 kHz</span><span class="lab" style="top:36px;color:#6A5CFF">knock band, 1 to 5 kHz</span><span class="lab" style="bottom:8px">40 Hz</span>
+            <div class="rd"><span>hits <b id="hits">0</b></span><span><b id="ms">54</b> ms</span><span><b id="hz">18.5</b>/s</span></div>
+          </div>
+          <div class="verdict" id="verdict">
+            <span class="rb"></span>
+            <div><h4>Rod bearing knock</h4><p>One hit per crank turn. That is the bottom end, not the valves.</p></div>
+            <span class="stop">Stop driving it</span>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#14A05C"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Real audio from a Donut Media engine teardown. They opened it and found the spun rod bearing.</div>
+    </div>
+  </div>
+</header>
+
+<section id="method">
+  <div class="wrap">
+    <span class="kick" style="color:var(--violet)"><i style="background:var(--violet)"></i>How it hears</span>
+    <h2>Mechanics did this long before AI. Count the hits per crank turn.</h2>
+    <p class="sub">Every spinning part hits at its own rate. A rod hits once per crank turn, a lifter once every two turns, because the camshaft spins at half the crank's speed. Divide the hits by the engine speed and the part names itself. Now the agent does the counting.</p>
+
+    <div class="calc">
+      <div class="panel">
+        <h3>Count it yourself</h3>
+        <div class="field"><label for="f-ms">Time between hits<small>ms, from the agent or a spectrogram</small></label><input id="f-ms" type="number" value="54" min="1" step="1"></div>
+        <div class="field"><label for="f-rpm">Engine speed<small>rpm on your tachometer</small></label><input id="f-rpm" type="number" value="1110" min="100" step="10"></div>
+        <div class="field"><label for="f-cyl">Cylinders<small>4, 6, 8</small></label><input id="f-cyl" type="number" value="6" min="1" max="16" step="1"></div>
+        <div class="out">
+          <div class="n" id="o-n">1.00<small>hit per crank turn</small></div>
+          <div class="m" id="o-m">Bottom end</div>
+          <div class="math" id="o-math">18.5 hits/s ÷ 18.5 turns/s</div>
+        </div>
+      </div>
+      <div class="orders" id="orders">
+        <div class="ord" data-k="bottom" style="--c:var(--orange)">
+          <div class="top"><span class="rate">1 × crank</span><h4>Bottom end</h4></div>
+          <p><b>Rod bearing.</b> Deep, heavy knock that grows with rpm.</p>
+          <p><b>Piston slap.</b> Hollow knock, loudest on a cold start, fades as the engine warms.</p>
+          <div class="chk"><b>Confirm by hand.</b> Oil pressure light, metal glitter in the oil or filter, a shop cylinder balance test.</div>
+        </div>
+        <div class="ord" data-k="valve" style="--c:var(--violet)">
+          <div class="top"><span class="rate">½ × crank</span><h4>Valvetrain</h4></div>
+          <p><b>Lifter or tappet tick, loose valve lash, worn rocker.</b> A light, fast tick from the top of the engine at camshaft speed.</p>
+          <div class="chk"><b>Confirm by hand.</b> Check the oil level first, then a stethoscope along the valve cover.</div>
+        </div>
+        <div class="ord" data-k="fire" style="--c:var(--blue)">
+          <div class="top"><span class="rate">cyl ÷ 2 × crank</span><h4>Firing rate</h4></div>
+          <p><b>Misfire.</b> A beat drops out and the idle shakes.</p>
+          <p><b>Exhaust leak.</b> A sharp puff at every firing, loudest by the manifold.</p>
+          <div class="chk"><b>Confirm by hand.</b> Misfire codes on a scan tool, a shop smoke test for the leak.</div>
+        </div>
+        <div class="ord" data-k="belt" style="--c:var(--teal)">
+          <div class="top"><span class="rate">any other ratio</span><h4>Belt drive</h4></div>
+          <p><b>Alternator, water pump, idler, tensioner, A/C clutch.</b> Pitch follows rpm, but the ratio is set by the pulley size.</p>
+          <div class="chk"><b>Confirm by hand.</b> Switch the A/C on and off, a stethoscope on each pulley.</div>
+        </div>
+        <div class="ord wide" data-k="det" style="--c:var(--pink)">
+          <div class="top"><span class="rate">no steady rhythm</span><h4>Detonation, also called spark knock</h4></div>
+          <p><b>Metallic pinging under load,</b> uphill or on hard acceleration, gone at idle. This is the sound Google's AudioSet calls Engine knocking.</p>
+          <div class="chk"><b>Confirm by hand.</b> The right octane fuel, knock sensor data on a scan tool.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trap">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2 20h20L12 3Z" fill="#16141F"/><path d="M12 10v4M12 17h.01" stroke="#E89A0C" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <div>
+        <h4>Why a sound classifier alone gets it wrong</h4>
+        <p>The big AI sound models learned from Google's AudioSet, and its <a href="https://research.google.com/audioset/ontology/engine_knocking.html" target="_blank" rel="noopener">Engine knocking</a> label means spark knock, the metallic ping of a bad burn. There is no rod knock label in it at all. So the tag is a hint and the rhythm is the evidence. The prompt below makes the agent measure first and tag second.</p>
+      </div>
+    </div>
+
+    <div class="pico">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" stroke="#2F7BFF" stroke-width="2"/><path d="M5 13h3l2-4 3 7 2-5 1 2h3" stroke="#2F7BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div>Shops do the same with an oscilloscope kit. PicoScope's NVH kit takes engine speed and sorts every vibration into crank, cam, firing and driveline orders. <a href="https://www.vehicleservicepros.com/service-repair/article/55415826/stop-guessing-at-nvh-let-the-data-find-the-vibration" target="_blank" rel="noopener">How shops use it</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <span class="kick" style="color:var(--orange)"><i style="background:var(--orange)"></i>The stack</span>
+    <h2>13 free tools, five jobs.</h2>
+    <p class="sub">Ears to open the file, math to measure it, models to name it, libraries of known faults to compare against, and one project that wires it all into a repair guide.</p>
+    <span class="scan"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="#14A05C"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Every GitHub repo here passed our read-only safety scan. None flagged red.</span>
+    <div class="groups" id="groups"></div>
+  </div>
+</section>
+
+<section id="record">
+  <div class="wrap">
+    <span class="kick" style="color:var(--teal)"><i style="background:var(--teal)"></i>Record it</span>
+    <h2>Three clips, one minute of your time.</h2>
+    <p class="sub">Park or neutral, parking brake on, A/C and radio off, nobody talking. Hold the phone a hand's width from where the noise is loudest and write down the tachometer reading for every clip.</p>
+    <div class="rec">
+      <div class="rc" style="--c:var(--orange)"><span class="no">clip 1</span><h4>Idle, 20 seconds</h4><p>The baseline. Most knocks and ticks are easiest to count here.</p><div class="meter" data-p="0.3"></div></div>
+      <div class="rc" style="--c:var(--violet)"><span class="no">clip 2</span><h4>Steady 2,000 rpm</h4><p>Someone holds the pedal still. A real mechanical fault keeps the same hits per turn at a new speed.</p><div class="meter" data-p="0.55"></div></div>
+      <div class="rc" style="--c:var(--pink)"><span class="no">clip 3</span><h4>One quick blip</h4><p>Stab the throttle to 3,000 and let it drop. Shows what changes with speed and load.</p><div class="meter" data-p="0.85"></div></div>
+    </div>
+    <div class="safe"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2 20h20L12 3Z" fill="#E89A0C"/><path d="M12 10v4M12 17h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><div>Keep the phone, your hands and any cables away from the belt and the fan. If the noise only shows up cold, record the first minute after a cold start, then again warm.</div></div>
+  </div>
+</section>
+
+<section id="prompt">
+  <div class="wrap">
+    <span class="kick" style="color:var(--pink)"><i style="background:var(--pink)"></i>The prompt</span>
+    <h2>Paste it into your agent and send the clips.</h2>
+    <p class="sub">Works in Codex, Claude Code, Cursor or any agent that can run commands on your computer. It sets up the tools after you say yes, measures before it guesses, and tells you what the audio can't prove.</p>
+    <div class="pwin">
+      <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span class="t">engine-ear-prompt.md</span><button class="btn dark small" id="copy" type="button">Copy prompt</button></div>
+      <div class="ptext" id="ptext"></div>
+    </div>
+
+    <div class="end">
+      <h2>Audio points to the part. The oil pan proves it.</h2>
+      <p>If the agent says bottom end, or your oil pressure light comes on, stop driving and have it towed. A spun bearing can send the rod through the block.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand" style="margin-bottom:10px">Engine Ear</div>
+      Made by <a href="https://x.com/HoodieFade_" target="_blank" rel="noopener">@HoodieFade_</a>. Also from Hoodie, <a href="https://hoodiefade.github.io/all-uncensored-ai/" target="_blank" rel="noopener">250 uncensored AIs</a> and <a href="https://hoodiefade.github.io/seek-hide/" target="_blank" rel="noopener">Seek &amp; Hide</a>.
+      <p style="margin-top:10px">This page gives your agent a method, not a guarantee. A shop with the engine in front of it has the last word.</p>
+    </div>
+    <div class="src">
+      <h5>Sources</h5>
+      <a href="https://research.google.com/audioset/ontology/engine_knocking.html" target="_blank" rel="noopener">AudioSet ontology, Engine knocking</a>
+      <a href="https://www.speedwaymotors.com/the-toolbox/how-to-diagnose-lifter-tick-vs-rod-knock-troubleshooting-tips/145810" target="_blank" rel="noopener">Speedway Motors, lifter tick vs rod knock</a>
+      <a href="https://aa1car.com/library/engine_noise.htm" target="_blank" rel="noopener">AA1Car, engine noise diagnosis</a>
+      <a href="https://www.vehicleservicepros.com/service-repair/article/55415826/stop-guessing-at-nvh-let-the-data-find-the-vibration" target="_blank" rel="noopener">Vehicle Service Pros, NVH order analysis</a>
+      <a href="https://iatn.net/reviews/pico-technology/nvh-diagnostics-kit" target="_blank" rel="noopener">iATN, PicoScope NVH kit review</a>
+    </div>
+  </div>
+</footer>
+
+<script src="hero-data.js"></script>
+<script>
+// ---------- stack ----------
+const GH = '<svg viewBox="0 0 24 24"><path fill="#16141F" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>';
+const GOOG = document.querySelector('.built svg').outerHTML;
+const img = (f, cls = '') => ({ html: `<img src="logos/${f}" alt="">`, cls });
+const L = {
+  gh: { html: GH, cls: '' }, hf: { html: '<img src="logos/hf.svg" alt="">', cls: 'hf' }, goog: { html: GOOG, cls: '' },
+  librosa: img('librosa.png'), laion: img('LAION-AI.png'), sv: img('sonic-visualiser.png'),
+};
+const GI = {
+  Ears: 'M3 14v-2a9 9 0 0 1 18 0v2 M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z M3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z',
+  Measure: 'M3 12h3l3-8 4 16 3-8h5',
+  Recognise: 'M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z M7.5 7.5h.01',
+  'Sound libraries': 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6 M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',
+  'Full pipeline': 'M5 3a2 2 0 1 0 0 4a2 2 0 0 0 0-4z M19 17a2 2 0 1 0 0 4a2 2 0 0 0 0-4z M5 7v4a4 4 0 0 0 4 4h6a4 4 0 0 1 4 4',
+};
+const groups = [
+  { name: 'Ears', c: 'var(--violet)', what: 'MCP servers that let the agent open an audio file and actually hear it.', items: [
+    ['earmcp', 'Boughzala-ayoub', 'gh', 'Four tools for the agent. Tags 527 AudioSet sounds, transcribes speech, measures the signal and hands back a spectrogram image. 100% local.', ['MCP', 'MIT', 'Local'], 'https://github.com/Boughzala-ayoub/earmcp'],
+    ['mimi', 'kanta', 'gh', 'Spectrograms you can zoom into, peak frequencies, features over time, A/B compare of two recordings, records straight from the mic. Docs in Japanese.', ['MCP', 'Local'], 'https://github.com/kanta/mimi'],
+    ['mcp-ear', 'mrtdemissek', 'gh', 'Loudness, frequency balance, noise vs tone, a spectrogram the model can look at, and local Whisper for speech.', ['MCP', 'MIT', 'Local'], 'https://github.com/mrtdemissek/mcp-ear'],
+  ]},
+  { name: 'Measure', c: 'var(--blue)', what: 'Turn the sound into numbers the agent can reason about.', items: [
+    ['librosa', 'librosa', 'librosa', 'Onset detection, envelopes, spectrograms, tempo. The Python library most audio research runs on.', ['Python', 'ISC'], 'https://github.com/librosa/librosa'],
+    ['Sonic Visualiser', 'Queen Mary University of London', 'sv', 'Desktop app for looking inside a recording. Spectrograms, onsets and your own notes on the timeline.', ['Desktop', 'GPL'], 'https://github.com/sonic-visualiser/sonic-visualiser'],
+  ]},
+  { name: 'Recognise', c: 'var(--orange)', what: 'Put a name on the sound.', items: [
+    ['PANNs', 'qiuqiangkong', 'gh', 'Pretrained audio networks for all 527 AudioSet classes. One pip install, panns_inference, and it tags any clip.', ['Model', 'MIT'], 'https://github.com/qiuqiangkong/audioset_tagging_cnn'],
+    ['AST AudioSet', 'MIT', 'hf', "MIT's Audio Spectrogram Transformer. Engine knocking, Idling, Tick and Rattle are among its classes. Runs through transformers.", ['Model', 'Hugging Face'], 'https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593'],
+    ['CLAP', 'LAION', 'laion', 'Type rod knock or lifter tick in plain words and it scores the clip against them. No training needed.', ['Model', 'CC0'], 'https://github.com/LAION-AI/CLAP'],
+    ['Revix knock model', 'cxlrd', 'hf', 'AST fine-tuned for knock vs no knock, 91% accuracy on its own test set. Trained on detonation clips.', ['Model', 'MIT'], 'https://huggingface.co/cxlrd/revix-AST-engine-knock'],
+  ]},
+  { name: 'Sound libraries', c: 'var(--teal)', what: 'Known faults to compare your recording against.', items: [
+    ['Phone engine sounds', 'RashmiKarunarathne', 'hf', 'Phone recordings of 7 everyday cars, 5 to 10 seconds each, idling and revving. Healthy, misfire, tappet, belt.', ['Dataset', 'WAV'], 'https://huggingface.co/datasets/RashmiKarunarathne/MyDataSet'],
+    ['KweriMoto', 'SUUNARAYMOND', 'gh', '1,067 clips in three labels, healthy, engine knock and misfire, plus a set of real knocks no model is allowed to train on.', ['Dataset'], 'https://github.com/SUUNARAYMOND/kwerimoto-dataset'],
+    ['AudioSet Engine knocking', 'Google', 'goog', "Google's labelled clips of spark knock from 718 YouTube videos, the source most knock models learn from.", ['Dataset', 'Google'], 'https://research.google.com/audioset/dataset/engine_knocking.html'],
+  ]},
+  { name: 'Full pipeline', c: 'var(--pink)', what: 'The whole chain wired together.', items: [
+    ['Car Sound Doctor', 'kdamak02', 'gh', 'Send an engine sound on Telegram. An audio model names the fault, an LLM with repair manuals asks you for checks by hand, then writes the repair guide.', ['Pipeline', 'RAG', 'University project'], 'https://github.com/kdamak02/car-sound-doctor'],
+  ]},
+];
+const arrow = '<svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="#16141F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.getElementById('groups').innerHTML = groups.map(g => `
+  <div style="--c:${g.c}">
+    <div class="gh"><span class="gi"><svg viewBox="0 0 24 24" fill="none"><path d="${GI[g.name]}" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>${g.name}</h3><p>${g.what}</p></div>
+    <div class="cards">${g.items.map(([n, o, l, d, ch, u]) => `
+      <a class="card" href="${u}" target="_blank" rel="noopener">
+        <span class="go">${arrow}</span>
+        <div class="hd"><span class="logo ${L[l].cls}">${L[l].html}</span><div><h4>${n}</h4><div class="own">${o}</div></div></div>
+        <p>${d}</p>
+        ${u.includes('car-sound-doctor') ? '<div class="flow"><span>Telegram</span><i>→</i><span>Audio model</span><i>→</i><span>LLM with repair manuals</span><i>→</i><span>Checks by hand</span><i>→</i><span>Repair guide</span></div>' : ''}
+        <div class="chips">${ch.map(x => `<span>${x}</span>`).join('')}</div>
+      </a>`).join('')}</div>
+  </div>`).join('');
+
+// ---------- record meters ----------
+document.querySelectorAll('.meter').forEach((m, k) => {
+  const p = +m.dataset.p; let h = '';
+  for (let i = 0; i < 42; i++) { const v = 0.18 + p * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + k) * Math.cos(i * 0.45 + k * 2))); h += `<i style="height:${Math.round(v * 100)}%"></i>`; }
+  m.innerHTML = h;
+});
+
+// ---------- calculator ----------
+const $ = (id) => document.getElementById(id);
+function calc() {
+  const ms = +$('f-ms').value, rpm = +$('f-rpm').value, cyl = +$('f-cyl').value;
+  const ords = document.querySelectorAll('.ord');
+  ords.forEach(o => o.classList.remove('hit'));
+  if (!(ms > 0 && rpm > 0 && cyl > 0)) { $('o-n').innerHTML = '–'; $('o-m').textContent = 'Fill in all three'; $('o-math').textContent = ''; return; }
+  const hps = 1000 / ms, tps = rpm / 60, ord = hps / tps, fire = cyl / 2;
+  let k = 'belt', name = 'Belt drive, the ratio is not tied to the crank or cam';
+  if (Math.abs(ord - 1) <= 0.1) { k = 'bottom'; name = 'Bottom end'; }
+  else if (Math.abs(ord - 0.5) <= 0.05) { k = 'valve'; name = 'Valvetrain'; }
+  else if (Math.abs(ord - fire) <= 0.08 * fire) { k = 'fire'; name = 'Firing rate'; }
+  $('o-n').innerHTML = ord.toFixed(2) + '<small>hit' + (ord.toFixed(2) === '1.00' ? '' : 's') + ' per crank turn</small>';
+  $('o-m').textContent = name;
+  $('o-math').textContent = `${hps.toFixed(1)} hits/s ÷ ${tps.toFixed(1)} turns/s`;
+  document.querySelector(`.ord[data-k="${k}"]`).classList.add('hit');
+}
+['f-ms', 'f-rpm', 'f-cyl'].forEach(id => $(id).addEventListener('input', calc));
+calc();
+
+// ---------- prompt ----------
+const PROMPT = `You are my engine sound analyst. I'll give you phone recordings of my car's engine. Measure the sound the way an NVH engineer would, match the noise to the part that makes it, and tell me in plain words what it is and whether I can keep driving.
+
+##Ground rules
+!- Everything runs locally on my computer. Never upload my recordings anywhere.
+!- Never ask me for passwords, API keys or account logins.
+!- Before you install anything, show me the exact command and what it installs, then wait for my yes.
+!- Install only into a new virtual environment inside this folder, and only the packages and models named in this prompt.
+!- Don't run scripts from GitHub repos and don't download release binaries.
+!- Work on copies of my files. Don't delete anything.
+!- Never invent a number. Every number in your report comes from your own measurement or from what I told you.
+
+##What I'll give you
+- 2 or 3 recordings (idle, steady 2,000 rpm, one quick blip of the throttle)
+- the tachometer rpm for each clip
+- the engine (cylinders, gas or diesel), mileage, when the noise shows up (cold, warm, under load) and any warning lights
+
+##Step 1. Setup
+Check that ffmpeg and Python 3.10+ are installed. Propose one virtual environment with numpy, scipy, soundfile, librosa and matplotlib, plus torch and transformers for the models. If an audio MCP server such as earmcp or mimi is already connected, you may use it for spectrograms and tagging instead.
+
+##Step 2. Clean the audio
+Convert each file to mono 44.1 kHz WAV with ffmpeg. Report the length, peak level and how much of it clips. If a clip is clipped, or mostly wind and talking, tell me how to record it again and stop there.
+
+##Step 3. Look at it
+Save a spectrogram PNG for each clip (log frequency from 40 Hz to 10 kHz, 2048 window for the overview, then 512 window so single hits show up as vertical stripes). Open the images and describe what you see. Vertical stripes are impacts, steady horizontal lines are whine, belts or the firing note.
+
+##Step 4. Tag it
+Run MIT/ast-finetuned-audioset-10-10-0.4593 through the transformers audio-classification pipeline on 1 second windows. List the top labels over time. AudioSet "Engine knocking" means spark knock (metallic pinging under load), not a rod knock, and AudioSet has no rod knock label. Treat tags as hints, never as the verdict.
+
+##Step 5. Find the hits
+Band-pass each clip in three bands, 500 Hz to 2 kHz, 1 to 5 kHz and 5 to 10 kHz. In each band take the envelope (Hilbert or 1 ms RMS), detect onsets, and keep the band where the hits stand highest above the median level. Report the number of hits, the median interval in ms, the spread in ms and hits per second. Confirm the period with the autocorrelation of the envelope.
+
+##Step 6. Engine speed
+Use the tachometer rpm I gave you. If I didn't give one, find the firing line in the spectrum (firing frequency = rpm / 60 × cylinders / 2) and mark the rpm as estimated.
+
+##Step 7. Match it to a part
+order = hits per second ÷ (rpm / 60)
+?- 1.0 ± 0.1, crank speed. Bottom end. Rod bearing (deep, heavy, grows with rpm) or piston slap (hollow, loudest cold, fades warm).
+?- 0.5 ± 0.05, camshaft speed. Valvetrain. Lifter or tappet tick, valve lash, rocker.
+?- cylinders ÷ 2, firing rate. Misfire (a beat drops out) or exhaust leak (a sharp puff at every firing).
+?- any other ratio with pitch that follows rpm, a belt driven accessory. Alternator, water pump, idler, tensioner, A/C clutch.
+?- no steady rhythm, only under throttle or load, metallic, detonation (spark knock).
+Check the order on every clip. A real mechanical fault keeps the same order at idle and at 2,000 rpm, so if the order moves, say so.
+
+##Step 8. Compare with known sounds
+Score each clip with laion/clap-htsat-unfused through the transformers zero-shot-audio-classification pipeline against these labels. "rod knock", "piston slap", "lifter tick", "exhaust leak ticking", "engine misfire", "belt squeal", "spark knock pinging", "healthy engine idle". If I've downloaded reference clips (RashmiKarunarathne/MyDataSet on Hugging Face), compare CLAP embeddings with them too and name the closest ones.
+
+##Step 9. Report
+Write it for a driver, not an engineer.
+- What it is, in one line
+- How sure you are (high, medium or low) and why
+- The numbers behind it (hits, interval, order, rpm) and the spectrogram that shows it
+- Can I keep driving. If it's the bottom end, or the oil pressure light comes on, the answer is stop and tow it.
+- Three checks by hand that would confirm it (oil level and pressure, metal glitter in the oil or filter, a stethoscope on the area, a shop cylinder balance test)
+- What to tell the shop, word for word
+- What the audio can't prove
+
+If two parts fit equally well, say which one recording would settle it and how to make it.`;
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+$('ptext').innerHTML = PROMPT.split('\n').map(l => {
+  if (l.startsWith('##')) return `<span class="h">${esc(l.slice(2))}</span>`;
+  if (l.startsWith('!')) return `<span class="r">${esc(l.slice(1))}</span>`;
+  if (l.startsWith('?')) return `<span class="q">${esc(l.slice(1))}</span>`;
+  return esc(l);
+}).join('\n');
+const CLEAN = PROMPT.split('\n').map(l => l.replace(/^(##|!|\?)/, '')).join('\n');
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(CLEAN); }
+  catch { const t = document.createElement('textarea'); t.value = CLEAN; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  const b = $('copy'); b.textContent = 'Copied'; b.classList.add('copied');
+  setTimeout(() => { b.textContent = 'Copy prompt'; b.classList.remove('copied'); }, 1800);
+});
+
+// ---------- hero steps ----------
+const OK = '<svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const steps = [...document.querySelectorAll('#steps .step')];
+steps.forEach((s, i) => {
+  setTimeout(() => { s.classList.add('on'); s.querySelector('.st').className = 'st spin'; }, 350 + i * 750);
+  setTimeout(() => { const st = s.querySelector('.st'); st.className = 'st ok'; st.innerHTML = OK; }, 350 + i * 750 + 650);
+});
+setTimeout(() => $('verdict').classList.add('on'), 350 + steps.length * 750 + 250);
+
+// ---------- hero spectrogram (real data, Donut Media rod knock) ----------
+(function () {
+  const E = window.EAR; if (!E) return;
+  const dec = (b) => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+  const spec = dec(E.spec), ke = dec(E.ke);
+  const stops = [[0, [252, 248, 242]], [0.32, [255, 214, 170]], [0.55, [255, 140, 60]], [0.75, [226, 60, 110]], [0.9, [120, 60, 220]], [1, [52, 30, 120]]];
+  const cmap = (v) => { for (let i = 1; i < stops.length; i++) if (v <= stops[i][0]) { const [a, ca] = stops[i - 1], [b, cb] = stops[i], f = (v - a) / (b - a); return ca.map((x, j) => x + (cb[j] - x) * f); } return stops[stops.length - 1][1]; };
+  const off = document.createElement('canvas'); off.width = E.cols; off.height = E.nb;
+  const oc = off.getContext('2d'), im = oc.createImageData(E.cols, E.nb);
+  for (let c = 0; c < E.cols; c++) for (let b = 0; b < E.nb; b++) {
+    const v = Math.pow(spec[c * E.nb + b] / 255, 1.35), col = cmap(v), p = ((E.nb - 1 - b) * E.cols + c) * 4;
+    im.data[p] = col[0]; im.data[p + 1] = col[1]; im.data[p + 2] = col[2]; im.data[p + 3] = 255;
+  }
+  oc.putImageData(im, 0, 0);
+  const d = E.knocks.slice(1).map((t, i) => t - E.knocks[i]).sort((a, b) => a - b);
+  const med = d[d.length >> 1];
+  $('ms').textContent = Math.round(med * 1000); $('hz').textContent = (1 / med).toFixed(1);
+  const cv = $('spec'), ctx = cv.getContext('2d');
+  let W = 0, H = 0;
+  const size = () => { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const VIEW = 1.3; // seconds shown, scrolling
+  const t0 = performance.now();
+  const yOf = (f) => H * (1 - Math.log(f / 40) / Math.log(8000 / 40));
+  function frame(now) {
+    const t = ((now - t0) / 1000 * 0.4) % (E.dur - VIEW) + VIEW; // slowed so single hits read
+    const a = t - VIEW;
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, a / E.hop, 0, VIEW / E.hop, E.nb, 0, 0, W, H);
+    // knock band 1 to 5 kHz, lit by the knock envelope
+    const y5 = yOf(5000), y1 = yOf(1000);
+    ctx.globalCompositeOperation = 'multiply';
+    for (let x = 0; x <= W; x += 2) {
+      const v = (ke[Math.floor((a + x / W * VIEW) * 1000)] || 0) / 255;
+      if (v < 0.16) continue;
+      ctx.fillStyle = `rgba(92,52,240,${Math.min(0.92, v * 1.25)})`;
+      ctx.fillRect(x, y5, 2, y1 - y5);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    // envelope
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 2) { const s = Math.floor((a + x / W * VIEW) * 1000); ctx.lineTo(x, H - (ke[s] || 0) / 255 * H * 0.42); }
+    ctx.lineTo(W, H); ctx.closePath();
+    ctx.fillStyle = 'rgba(255,106,26,.16)'; ctx.fill();
+    // knock ticks
+    let n = 0;
+    for (const k of E.knocks) {
+      if (k <= t) n++;
+      if (k < a || k > t) continue;
+      const x = (k - a) / VIEW * W, age = t - k, fresh = Math.max(0, 1 - age / 0.25);
+      ctx.fillStyle = fresh > 0 ? `rgba(255,106,26,${0.6 + 0.4 * fresh})` : 'rgba(106,92,255,.85)';
+      ctx.beginPath(); ctx.moveTo(x - 5, 0); ctx.lineTo(x + 5, 0); ctx.lineTo(x, 8); ctx.closePath(); ctx.fill();
+      if (fresh > 0) { ctx.fillStyle = `rgba(255,255,255,${0.35 * fresh})`; ctx.fillRect(x - 2, 0, 4, H); }
+    }
+    $('hits').textContent = (E.pre || 0) + n;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
