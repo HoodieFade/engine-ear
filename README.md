@@ -6,13 +6,14 @@ Give your AI agent ears for your engine.
 
 ![Engine Ear](docs/cover.png)
 
-Record 14 seconds of your engine on your phone. The agent measures every knock, matches it to the crank speed and names the part that makes it, the same way an NVH engineer does.
+Record the noise on your phone. The agent compares it with healthy and broken cars, counts every hit and tells you which part to check first, the way a good shop does.
 
 ## Inside
 
-- **How it hears.** The method mechanics used before AI, hits per crank turn, with a calculator.
-- **The stack.** 13 free tools in five jobs, audio MCP servers, librosa, AudioSet models, CLAP, fault sound libraries and a full pipeline.
-- **Record it.** Three clips that give the agent enough to work with.
+- **Sound map.** 18 car parts, how each should sound, how it sounds when it fails, a cheap check, and clips to compare with.
+- **How it hears an engine.** The method mechanics used before AI, hits per crank turn, with a calculator.
+- **The stack.** 17 free tools in six jobs, audio MCP servers, librosa, AudioSet models, CLAP, healthy-sound models, car sound libraries and a full pipeline.
+- **Record it.** Engine, road, turns, bumps and brakes, plus the healthy side to compare with.
 - **The prompt.** The full prompt to paste into Codex, Claude Code, Cursor or any agent with a terminal. It asks before it installs anything and runs everything locally.
 
 Audio points to the part. The oil pan proves it.
