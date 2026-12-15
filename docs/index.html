@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engine Ear · give your AI agent ears for your engine</title>
-<meta name="description" content="Free open-source tools and one prompt that let your AI agent listen to a phone recording of your engine, count every knock and name the part that makes it.">
+<meta name="description" content="Free open-source tools, real recordings of healthy and broken cars, and one prompt that lets your AI agent hear what your car is complaining about.">
 <meta property="og:title" content="Engine Ear · give your AI agent ears for your engine">
-<meta property="og:description" content="13 free tools, the method mechanics used before AI, and the full prompt.">
+<meta property="og:description" content="How 18 car parts should sound and how they fail, 17 free tools and the full prompt.">
 <meta property="og:image" content="https://hoodiefade.github.io/engine-ear/cover.png">
 <meta property="og:url" content="https://hoodiefade.github.io/engine-ear/">
 <meta name="twitter:card" content="summary_large_image">
@@ -138,6 +138,40 @@ h2{font-size:54px;line-height:1.02;letter-spacing:-.04em;font-weight:650;margin:
 .trap h4{font-size:21px;font-weight:650;letter-spacing:-.02em;margin-bottom:6px}
 .trap p{font-size:16px;color:#E4E0FF;line-height:1.5}
 .trap a{color:#FFC48A;text-decoration:underline;text-underline-offset:3px}
+.cards.n5{grid-template-columns:repeat(6,1fr)}.cards.n5 .card{grid-column:span 2}.cards.n5 .card:nth-child(n+4){grid-column:span 3}
+.card .hd{padding-right:30px}
+.when{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 18px}
+.when button{font:inherit;font-size:15px;font-weight:600;height:42px;padding:0 17px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.when button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.when button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.smap{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sm{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(70,40,130,.05)}
+.sm[hidden]{display:none}
+.sm .tp{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sm h4{font-size:20px;font-weight:650;letter-spacing:-.02em}
+.sm .tp span{font-size:13px;font-weight:600;color:var(--violet);white-space:nowrap}
+.sm dl{display:grid;grid-template-columns:104px 1fr;gap:9px 12px;font-size:15.5px;line-height:1.42}
+.sm dt{font-weight:650;font-size:14px;line-height:1.55}.sm dt.ok{color:#0B7A43}.sm dt.no{color:#C2410C}.sm dt.ck{color:var(--violet)}
+.sm .ls{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px}
+.sm .ls a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;border-radius:999px;padding:7px 13px;background:#F4F0FF;color:var(--ink)}
+.sm .ls a:hover{background:#E6DEFF}.sm .ls a.pl{background:var(--ink);color:#fff}.sm .ls svg{width:14px;height:14px}
+.tst{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 28px;box-shadow:0 20px 50px rgba(70,40,130,.08)}
+.tst h3{font-size:24px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+.tst .tg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:20px 0 18px}
+.tst b{display:block;font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.tst .tg div:nth-child(1) b{color:var(--violet)}.tst .tg div:nth-child(2) b{color:var(--orange)}.tst .tg div:nth-child(3) b{color:var(--pink)}
+.tst p{font-size:15.5px;line-height:1.48}
+.tst .tn{border-top:1px dashed var(--line);padding-top:14px}
+.sm .stopit{display:inline-block;font-size:12.5px;font-weight:650;color:#fff;background:var(--red);border-radius:999px;padding:3px 10px}
+.proof{margin-top:22px;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 20px 50px rgba(70,40,130,.08)}
+.proof h3{font-size:24px;font-weight:650;letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}
+.proof .ptxt p{font-size:15.5px;line-height:1.5;margin-top:10px}
+.proof .crd{font-size:13.5px!important}
+.proof a{color:var(--violet);font-weight:600}
+.pp{border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#fff),#fff 70%);border:1.5px solid color-mix(in srgb,var(--c) 30%,transparent);display:flex;flex-direction:column;min-width:0}
+.pp .pt{display:flex;justify-content:space-between;align-items:center;font-size:17px}.pp .pt span{font-family:var(--mono);font-size:12.5px;font-weight:600;color:#fff;background:var(--c);border-radius:8px;padding:3px 9px}
+.pp svg{width:100%;flex:1;min-height:170px;margin:10px 0}
+.pp .pn{display:flex;justify-content:space-between;gap:8px;font-size:14px}.pp .pn b{font-family:var(--mono);font-size:15px}
 .pico{margin-top:14px;display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;font-size:15px}
 .pico .ic{width:42px;height:42px;border-radius:11px;background:#E8F1FF;display:grid;place-items:center;flex:none}
 .pico .ic svg{width:24px;height:24px}
@@ -213,7 +247,9 @@ footer h5{font-size:14px;color:var(--ink);font-weight:650;margin-bottom:6px}
   .wrap{padding:0 18px}
   h1{font-size:44px}
   h2{font-size:38px}
-  .cards,.rec,.orders{grid-template-columns:1fr}
+  .cards,.rec,.orders,.proof,.smap,.tst .tg{grid-template-columns:1fr}
+  .cards.n5{grid-template-columns:1fr}.cards.n5 .card,.cards.n5 .card:nth-child(n+4){grid-column:auto}
+  .sm dl{grid-template-columns:1fr;gap:3px}.sm dd{margin-bottom:8px}
   .ord.wide{grid-column:auto}
   .end{padding:34px}
   .end h2{font-size:36px}
@@ -247,7 +283,7 @@ body.cover .step,body.cover .verdict{opacity:1!important;transform:none!importan
       <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A1A"/><stop offset=".55" stop-color="#E8457A"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g)"/><path d="M6 16h3l2-6 3 13 3-17 3 14 2-4h4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Engine Ear
     </a>
-    <div class="links"><a href="#method">How it hears</a><a href="#stack">The stack</a><a href="#record">Record it</a><a href="#prompt">The prompt</a></div>
+    <div class="links"><a href="#sounds">Sound map</a><a href="#method">How it hears</a><a href="#stack">The stack</a><a href="#record">Record it</a><a href="#prompt">The prompt</a></div>
     <a class="btn dark small cta" href="#prompt">Get the prompt</a>
   </div>
 </nav>
@@ -259,11 +295,11 @@ body.cover .step,body.cover .verdict{opacity:1!important;transform:none!importan
     <div>
       <span class="pill"><b>Free</b> Open-source, runs on your own computer</span>
       <h1>Give your AI agent <em>ears</em> for your engine.</h1>
-      <p class="lead">Record 14 seconds on your phone. The agent measures every knock, matches it to the crank speed and names the part that makes it, the same way an NVH engineer does.</p>
+      <p class="lead">Record the noise on your phone. The agent compares it with healthy and broken cars, counts every hit and tells you which part to check first, the way a good shop does.</p>
       <div class="actions">
         <a class="btn dark" href="#prompt">Get the prompt
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn light" href="#stack">See the 13 tools</a>
+        <a class="btn light" href="#stack">See the 17 tools</a>
       </div>
       <div class="nick"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#16141F"/><path d="M6 16h3l2-6 3 13 3-17 3 14 2-4h4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>@HoodieFade_</div>
       <div class="built">Built on
@@ -295,7 +331,7 @@ body.cover .step,body.cover .verdict{opacity:1!important;transform:none!importan
           </div>
           <div class="verdict" id="verdict">
             <span class="rb"></span>
-            <div><h4>Rod bearing knock</h4><p>One hit per crank turn. That is the bottom end, not the valves.</p></div>
+            <div><h4>Rod bearing knock</h4><p>One heavy hit per crank turn, and the teardown found the spun bearing.</p></div>
             <span class="stop">Stop driving it</span>
           </div>
         </div>
@@ -305,11 +341,34 @@ body.cover .step,body.cover .verdict{opacity:1!important;transform:none!importan
   </div>
 </header>
 
+<section id="sounds">
+  <div class="wrap">
+    <span class="kick" style="color:var(--green)"><i style="background:var(--green)"></i>Sound map</span>
+    <h2>How it should sound. How it sounds when it fails.</h2>
+    <p class="sub">Good mechanics carry this map in their heads. Pick when you hear the noise, play the example, and your agent compares your recording with both sides.</p>
+    <div class="when" id="when" role="group" aria-label="When do you hear it"></div>
+    <div class="smap" id="smap"></div>
+    <div class="pico" style="margin-top:18px">
+      <span class="ic" style="background:#E6F6EE"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6 M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" stroke="#14A05C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div>Healthy engines to compare with, <a href="https://huggingface.co/datasets/RashmiKarunarathne/MyDataSet" target="_blank" rel="noopener">83 phone clips on Hugging Face</a>. Healthy brakes, starts and idle, <a href="https://www.kaggle.com/datasets/malakragaie/car-diagnostics-dataset" target="_blank" rel="noopener">Car Diagnostics on Kaggle</a>. The best reference is your own car, the quiet wheel on the other side or a clip from before the noise.</div>
+    </div>
+    <div class="tst">
+      <h3>We ran the comparison before we gave it to you.</h3>
+      <div class="tg">
+        <div><b>42 of 48</b><p>phone clips sorted right into healthy or faulty, each one hidden from the library while it was tested.</p></div>
+        <div><b>Lifter</b><p>came out as the closest match for a truck with a collapsed lifter. The teardown found the same part.</p></div>
+        <div><b>Thrown rod</b><p>came out as the closest match for an engine with a spun rod bearing. The teardown agreed.</p></div>
+      </div>
+      <p class="tn">Its weak spot is a healthy idle against a light misfire, so the prompt checks the cylinders separately. It also missed an engine recorded over loud electrical hum, so keep the clip clean. A match is a lead, and the cheap check proves it.</p>
+    </div>
+  </div>
+</section>
+
 <section id="method">
   <div class="wrap">
-    <span class="kick" style="color:var(--violet)"><i style="background:var(--violet)"></i>How it hears</span>
+    <span class="kick" style="color:var(--violet)"><i style="background:var(--violet)"></i>How it hears an engine</span>
     <h2>Mechanics did this long before AI. Count the hits per crank turn.</h2>
-    <p class="sub">Every spinning part hits at its own rate. A rod hits once per crank turn, a lifter once every two turns, because the camshaft spins at half the crank's speed. Divide the hits by the engine speed and the part names itself. Now the agent does the counting.</p>
+    <p class="sub">Every spinning part hits at its own rate. A rod hits once per crank turn, a lifter once every two turns, because the camshaft spins at half the crank's speed. Divide the hits by the engine speed and you know which half of the engine to look at. Now the agent does the counting.</p>
 
     <div class="calc">
       <div class="panel">
@@ -319,7 +378,7 @@ body.cover .step,body.cover .verdict{opacity:1!important;transform:none!importan
         <div class="field"><label for="f-cyl">Cylinders<small>4, 6, 8</small></label><input id="f-cyl" type="number" value="6" min="1" max="16" step="1"></div>
         <div class="out">
           <div class="n" id="o-n">1.00<small>hit per crank turn</small></div>
-          <div class="m" id="o-m">Bottom end</div>
+          <div class="m" id="o-m">Bottom end, unless the cylinders pull unevenly</div>
           <div class="math" id="o-math">18.5 hits/s ÷ 18.5 turns/s</div>
         </div>
       </div>
@@ -328,6 +387,7 @@ body.cover .step,body.cover .verdict{opacity:1!important;transform:none!importan
           <div class="top"><span class="rate">1 × crank</span><h4>Bottom end</h4></div>
           <p><b>Rod bearing.</b> Deep, heavy knock that grows with rpm.</p>
           <p><b>Piston slap.</b> Hollow knock, loudest on a cold start, fades as the engine warms.</p>
+          <p><b>Not always.</b> A valvetrain part that ticks twice per cycle lands on the same number.</p>
           <div class="chk"><b>Confirm by hand.</b> Oil pressure light, metal glitter in the oil or filter, a shop cylinder balance test.</div>
         </div>
         <div class="ord" data-k="valve" style="--c:var(--violet)">
@@ -354,6 +414,17 @@ body.cover .step,body.cover .verdict{opacity:1!important;transform:none!importan
       </div>
     </div>
 
+    <div class="proof">
+      <div class="ptxt">
+        <h3>One number can fool you. This truck did.</h3>
+        <p>It ticked once per crank turn, which usually means a rod bearing and a new engine. The teardown found a collapsed lifter.</p>
+        <p>So the prompt runs a second test. It cuts the idle into engine cycles and lays them on top of each other. A healthy engine draws the same line every time, an engine with a dead cylinder can't.</p>
+        <p class="crd">Real audio from <a href="https://www.youtube.com/watch?v=VGDQfC5qSMY" target="_blank" rel="noopener">Dave's Auto Center</a>, the same 2020 GMC Sierra V8 before and <a href="https://www.youtube.com/watch?v=PsLpy_lSB44" target="_blank" rel="noopener">after the repair</a>. Both at idle near 600 rpm, measured by us.</p>
+      </div>
+      <div class="pp" style="--c:var(--orange)"><div class="pt"><b>Broken</b><span>UNEVEN</span></div><svg id="pf-b" viewBox="0 0 360 170" preserveAspectRatio="none"></svg><div class="pn"><span>repeat <b id="pb-r"></b></span><span>weakest pulse <b id="pb-w"></b></span></div></div>
+      <div class="pp" style="--c:var(--green)"><div class="pt"><b>Repaired</b><span>EVEN</span></div><svg id="pf-h" viewBox="0 0 360 170" preserveAspectRatio="none"></svg><div class="pn"><span>repeat <b id="ph-r"></b></span><span>weakest pulse <b id="ph-w"></b></span></div></div>
+    </div>
+
     <div class="trap">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2 20h20L12 3Z" fill="#16141F"/><path d="M12 10v4M12 17h.01" stroke="#E89A0C" stroke-width="2.4" stroke-linecap="round"/></svg></span>
       <div>
@@ -372,8 +443,8 @@ body.cover .step,body.cover .verdict{opacity:1!important;transform:none!importan
 <section id="stack">
   <div class="wrap">
     <span class="kick" style="color:var(--orange)"><i style="background:var(--orange)"></i>The stack</span>
-    <h2>13 free tools, five jobs.</h2>
-    <p class="sub">Ears to open the file, math to measure it, models to name it, libraries of known faults to compare against, and one project that wires it all into a repair guide.</p>
+    <h2>17 free tools, six jobs.</h2>
+    <p class="sub">Ears to open the file, math to measure it, models to name it, recordings of healthy and broken cars to compare against, and one project that wires it all into a repair guide.</p>
     <span class="scan"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="#14A05C"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Every GitHub repo here passed our read-only safety scan. None flagged red.</span>
     <div class="groups" id="groups"></div>
   </div>
@@ -382,12 +453,15 @@ body.cover .step,body.cover .verdict{opacity:1!important;transform:none!importan
 <section id="record">
   <div class="wrap">
     <span class="kick" style="color:var(--teal)"><i style="background:var(--teal)"></i>Record it</span>
-    <h2>Three clips, one minute of your time.</h2>
-    <p class="sub">Park or neutral, parking brake on, A/C and radio off, nobody talking. Hold the phone a hand's width from where the noise is loudest and write down the tachometer reading for every clip.</p>
+    <h2>Record the noise, then record how it should sound.</h2>
+    <p class="sub">Engine noise takes three clips. Park or neutral, parking brake on, A/C and radio off, nobody talking. Hold the phone a hand's width from where the noise is loudest and write down the tachometer reading.</p>
     <div class="rec">
-      <div class="rc" style="--c:var(--orange)"><span class="no">clip 1</span><h4>Idle, 20 seconds</h4><p>The baseline. Most knocks and ticks are easiest to count here.</p><div class="meter" data-p="0.3"></div></div>
+      <div class="rc" style="--c:var(--orange)"><span class="no">clip 1</span><h4>Start, then 20 seconds of idle</h4><p>The baseline. It catches a bang on the start, and a dead cylinder shows up here first.</p><div class="meter" data-p="0.3"></div></div>
       <div class="rc" style="--c:var(--violet)"><span class="no">clip 2</span><h4>Steady 2,000 rpm</h4><p>Someone holds the pedal still. A real mechanical fault keeps the same hits per turn at a new speed.</p><div class="meter" data-p="0.55"></div></div>
       <div class="rc" style="--c:var(--pink)"><span class="no">clip 3</span><h4>One quick blip</h4><p>Stab the throttle to 3,000 and let it drop. Shows what changes with speed and load.</p><div class="meter" data-p="0.85"></div></div>
+      <div class="rc" style="--c:var(--blue)"><span class="no">on the road</span><h4>Steady speed, 20 seconds</h4><p>A passenger records, never the driver. Hold one speed, write it down, then let the car coast and see if the noise stays.</p><div class="meter" data-p="0.5"></div></div>
+      <div class="rc" style="--c:var(--teal)"><span class="no">turns, bumps, brakes</span><h4>The same move, five times</h4><p>Empty lot, walking pace. Do only the thing that makes the noise, so the agent can line up all five.</p><div class="meter" data-p="0.7"></div></div>
+      <div class="rc" style="--c:var(--green)"><span class="no">how it should sound</span><h4>The quiet side</h4><p>Same phone, same distance, the good wheel or the same engine in a healthy car. The best reference your agent can get.</p><div class="meter" data-p="0.25"></div></div>
     </div>
     <div class="safe"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2 20h20L12 3Z" fill="#E89A0C"/><path d="M12 10v4M12 17h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><div>Keep the phone, your hands and any cables away from the belt and the fan. If the noise only shows up cold, record the first minute after a cold start, then again warm.</div></div>
   </div>
@@ -397,7 +471,7 @@ body.cover .step,body.cover .verdict{opacity:1!important;transform:none!importan
   <div class="wrap">
     <span class="kick" style="color:var(--pink)"><i style="background:var(--pink)"></i>The prompt</span>
     <h2>Paste it into your agent and send the clips.</h2>
-    <p class="sub">Works in Codex, Claude Code, Cursor or any agent that can run commands on your computer. It sets up the tools after you say yes, measures before it guesses, and tells you what the audio can't prove.</p>
+    <p class="sub">Works in Codex, Claude Code, Cursor or any agent that can run commands on your computer. It asks where and when you hear it, compares the clip with healthy and broken cars, measures it, and names a part only when two of the three agree. Got a repair quote? Give it that too.</p>
     <div class="pwin">
       <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span class="t">engine-ear-prompt.md</span><button class="btn dark small" id="copy" type="button">Copy prompt</button></div>
       <div class="ptext" id="ptext"></div>
@@ -419,6 +493,9 @@ body.cover .step,body.cover .verdict{opacity:1!important;transform:none!importan
     </div>
     <div class="src">
       <h5>Sources</h5>
+      <a href="https://arxiv.org/abs/1911.02073" target="_blank" rel="noopener">OtoMechanic, matching car sounds by example</a>
+      <a href="https://realtruck.com/blog/understanding-your-cars-noises/" target="_blank" rel="noopener">RealTruck, car noises with examples</a>
+      <a href="https://www.youcanic.com/car-noises" target="_blank" rel="noopener">YOUCANIC, car noises with clips</a>
       <a href="https://research.google.com/audioset/ontology/engine_knocking.html" target="_blank" rel="noopener">AudioSet ontology, Engine knocking</a>
       <a href="https://www.speedwaymotors.com/the-toolbox/how-to-diagnose-lifter-tick-vs-rod-knock-troubleshooting-tips/145810" target="_blank" rel="noopener">Speedway Motors, lifter tick vs rod knock</a>
       <a href="https://aa1car.com/library/engine_noise.htm" target="_blank" rel="noopener">AA1Car, engine noise diagnosis</a>
@@ -429,12 +506,14 @@ body.cover .step,body.cover .verdict{opacity:1!important;transform:none!importan
 </footer>
 
 <script src="hero-data.js"></script>
+<script>window.PROOF={"broken":{"c":["-18 1 9 21 29 22 12 3 7 -7 -30 -33 -29 1 9 -24 -9 15 19 15 21 38 22 -7 -24 -38 -32 -24 5 18 11 16 19 26 5 -27 -25 -16 -10 -3 2 4 -4 -7 -18","-10 -18 -35 -19 -8 -6 17 29 33 20 -22 -29 -13 -6 -14 -13 17 37 22 15 9 -1 -9 -29 -29 -12 -15 -11 3 19 36 16 -11 -1 11 0 -6 -10 -5 -2 12 42 31 13 -1","-21 -34 -4 0 1 30 34 18 -2 -31 -36 -15 -3 4 16 12 29 21 -5 7 6 -11 -20 -36 -24 -7 -5 14 27 13 15 27 -19 -33 11 26 6 -18 -20 8 -2 -10 7 12 9","-2 4 15 26 16 4 -3 -14 -18 -17 -29 -22 6 14 11 16 28 38 26 3 -11 -30 -39 -36 -31 -10 15 30 36 25 14 14 -4 -30 -24 -10 -14 -12 -6 5 7 -3 -8 -8 -9","-10 -28 -29 -5 6 -7 -9 -3 3 6 -7 -5 9 12 18 18 10 17 8 -24 -34 -30 -17 -12 -8 10 28 26 17 23 19 9 -16 -46 -40 -24 -8 12 14 16 35 25 18 22 9","8 16 13 20 29 17 0 -1 -14 -30 -28 -29 -23 3 21 31 32 28 30 9 -22 -28 -28 -25 -16 -16 -1 18 20 24 22 11 2 -17 -29 -14 2 0 0 -9 -15 -11 -20 -23 -9","-28 -10 -9 9 31 21 6 10 7 -2 -19 -29 -19 -4 7 16 14 24 34 -1 -21 -22 -24 -21 -27 -3 27 24 21 23 4 2 -5 -32 -32 -3 8 7 14 21 33 23 -4 -12 -28","-12 -5 -4 11 17 13 13 8 -1 -15 -31 -22 -4 8 21 24 19 23 16 -8 -24 -26 -30 -34 -28 4 28 29 37 38 11 -2 -15 -27 -18 -9 -9 -17 -19 11 23 0 -11 -16 -22","-4 -15 -16 3 8 -6 -10 -18 -15 2 4 14 30 23 14 4 -13 -8 -4 -20 -26 -24 -10 4 3 19 43 34 18 2 -21 -25 -27 -38 -25 0 20 30 26 17 33 29 13 10 4","-28 -30 -22 8 35 32 28 18 2 -11 -23 -33 -18 -7 -1 12 13 24 33 17 -2 -15 -23 -24 -31 -20 2 10 17 29 20 14 11 -9 -17 -4 0 -8 -13 12 23 2 -10 -14 -27"],"repeat":0.71,"weak":47,"half":-5,"rpm":622},"repaired":{"c":["-30 -27 -9 13 27 30 23 12 2 -9 -18 -22 -24 -23 -7 17 31 32 20 5 -11 -24 -26 -18 -7 2 6 13 22 26 16 -2 -17 -28 -28 -19 -5 15 25 26 21 11 -1 -16 -25","-21 -14 -5 7 17 25 26 14 -1 -14 -25 -30 -26 -11 12 28 30 22 14 1 -12 -22 -28 -26 -15 5 20 27 28 23 8 -10 -24 -32 -28 -17 -2 17 25 22 15 8 -2 -13 -22","-33 -22 -3 17 27 28 22 12 -2 -14 -21 -22 -21 -17 -4 17 31 31 21 5 -12 -23 -26 -20 -9 1 11 19 24 21 9 -4 -15 -26 -27 -19 -7 12 27 28 22 11 -4 -18 -30","-28 -22 -10 8 22 29 28 18 1 -15 -23 -27 -21 -11 0 15 27 29 19 5 -8 -20 -27 -24 -13 2 13 21 26 22 10 -6 -19 -26 -26 -19 -6 11 27 30 24 12 -3 -17 -26","-32 -26 -11 9 22 29 29 16 0 -12 -19 -22 -19 -13 -3 11 21 25 21 8 -7 -18 -25 -24 -15 1 14 22 26 22 9 -8 -22 -29 -25 -14 0 16 26 33 29 15 -1 -15 -28","-21 -17 -5 6 16 25 29 20 1 -20 -31 -30 -23 -10 11 29 29 18 9 3 -7 -19 -22 -22 -16 -3 10 23 36 34 15 -9 -27 -34 -30 -20 -4 13 16 19 13 6 -1 -7 -15","-28 -20 -8 2 12 26 34 24 6 -13 -26 -28 -24 -13 5 21 25 22 19 10 -6 -21 -29 -27 -14 2 13 22 26 20 8 -5 -15 -22 -22 -17 -3 16 32 31 20 12 3 -13 -27","-18 -12 0 9 15 24 25 16 -2 -23 -34 -29 -19 -8 11 27 29 26 20 6 -13 -28 -32 -26 -14 3 17 26 28 19 10 -2 -17 -25 -25 -23 -12 10 24 24 17 4 -8 -16 -20","-25 -22 -10 6 19 27 25 14 -1 -15 -26 -26 -17 -10 2 19 28 30 22 8 -13 -32 -35 -24 -7 10 18 19 24 21 8 -3 -16 -27 -28 -19 -3 15 25 27 21 14 3 -10 -20","-37 -28 -6 14 25 30 27 15 2 -11 -19 -26 -28 -20 1 22 29 23 15 1 -13 -18 -17 -12 -8 0 11 22 26 16 -1 -12 -20 -27 -23 -9 6 17 26 27 22 17 3 -13 -32"],"repeat":0.98,"weak":90,"half":-27,"rpm":596}};</script>
 <script>
 // ---------- stack ----------
 const GH = '<svg viewBox="0 0 24 24"><path fill="#16141F" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>';
 const GOOG = document.querySelector('.built svg').outerHTML;
 const img = (f, cls = '') => ({ html: `<img src="logos/${f}" alt="">`, cls });
 const L = {
+  kg: { html: '<svg viewBox="0 0 24 24"><path fill="#20BEFF" d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/></svg>', cls: '' },
   gh: { html: GH, cls: '' }, hf: { html: '<img src="logos/hf.svg" alt="">', cls: 'hf' }, goog: { html: GOOG, cls: '' },
   librosa: img('librosa.png'), laion: img('LAION-AI.png'), sv: img('sonic-visualiser.png'),
 };
@@ -443,6 +522,7 @@ const GI = {
   Measure: 'M3 12h3l3-8 4 16 3-8h5',
   Recognise: 'M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z M7.5 7.5h.01',
   'Sound libraries': 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6 M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',
+  Compare: 'M12 3v18 M5 7h14 M5 7l-3 7a3 3 0 0 0 6 0z M19 7l-3 7a3 3 0 0 0 6 0z M8 21h8',
   'Full pipeline': 'M5 3a2 2 0 1 0 0 4a2 2 0 0 0 0-4z M19 17a2 2 0 1 0 0 4a2 2 0 0 0 0-4z M5 7v4a4 4 0 0 0 4 4h6a4 4 0 0 1 4 4',
 };
 const groups = [
@@ -461,7 +541,13 @@ const groups = [
     ['CLAP', 'LAION', 'laion', 'Type rod knock or lifter tick in plain words and it scores the clip against them. No training needed.', ['Model', 'CC0'], 'https://github.com/LAION-AI/CLAP'],
     ['Revix knock model', 'cxlrd', 'hf', 'AST fine-tuned for knock vs no knock, 91% accuracy on its own test set. Trained on detonation clips.', ['Model', 'MIT'], 'https://huggingface.co/cxlrd/revix-AST-engine-knock'],
   ]},
-  { name: 'Sound libraries', c: 'var(--teal)', what: 'Known faults to compare your recording against.', items: [
+  { name: 'Compare', c: 'var(--green)', what: 'Models that learn how a healthy machine sounds and notice what is off.', items: [
+    ['GenRepASD', 'Phuriches', 'gh', 'Hears only healthy recordings, then scores how far a new one sits from them. No fault samples needed. Step 7 of the prompt works the same way.', ['Model', 'ICASSP 2025'], 'https://github.com/Phuriches/GenRepASD'],
+    ['FISHER', 'jianganbai', 'gh', 'A foundation model trained on machines, sound and vibration at any sampling rate. Turns a clip into numbers you can compare.', ['Model', 'Industrial'], 'https://github.com/jianganbai/FISHER'],
+  ]},
+  { name: 'Sound libraries', c: 'var(--teal)', what: 'Healthy and broken cars to compare your recording against.', items: [
+    ['Car fault sounds', 'amrrashed', 'gh', '27 usable clips of 24 faults. Wheel bearing, CV joint, brakes, belt, steering, sway bar links, transmission, lifters, rod knock.', ['Dataset', 'M4A'], 'https://github.com/amrrashed/Sound-Based-Vehicle-Diagnostics-Emergency-Signal-Recognition/tree/main/Datasets/DB1'],
+    ['Car Diagnostics', 'malakragaie', 'kg', '949 clips with both sides. Normal and worn brakes, normal start, dead battery, bad ignition, normal idle, low oil, power steering, belt.', ['Dataset', 'WAV', 'Kaggle account'], 'https://www.kaggle.com/datasets/malakragaie/car-diagnostics-dataset'],
     ['Phone engine sounds', 'RashmiKarunarathne', 'hf', 'Phone recordings of 7 everyday cars, 5 to 10 seconds each, idling and revving. Healthy, misfire, tappet, belt.', ['Dataset', 'WAV'], 'https://huggingface.co/datasets/RashmiKarunarathne/MyDataSet'],
     ['KweriMoto', 'SUUNARAYMOND', 'gh', '1,067 clips in three labels, healthy, engine knock and misfire, plus a set of real knocks no model is allowed to train on.', ['Dataset'], 'https://github.com/SUUNARAYMOND/kwerimoto-dataset'],
     ['AudioSet Engine knocking', 'Google', 'goog', "Google's labelled clips of spark knock from 718 YouTube videos, the source most knock models learn from.", ['Dataset', 'Google'], 'https://research.google.com/audioset/dataset/engine_knocking.html'],
@@ -474,7 +560,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8"
 document.getElementById('groups').innerHTML = groups.map(g => `
   <div style="--c:${g.c}">
     <div class="gh"><span class="gi"><svg viewBox="0 0 24 24" fill="none"><path d="${GI[g.name]}" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>${g.name}</h3><p>${g.what}</p></div>
-    <div class="cards">${g.items.map(([n, o, l, d, ch, u]) => `
+    <div class="cards${g.items.length === 5 ? " n5" : ""}">${g.items.map(([n, o, l, d, ch, u]) => `
       <a class="card" href="${u}" target="_blank" rel="noopener">
         <span class="go">${arrow}</span>
         <div class="hd"><span class="logo ${L[l].cls}">${L[l].html}</span><div><h4>${n}</h4><div class="own">${o}</div></div></div>
@@ -493,6 +579,24 @@ document.querySelectorAll('.meter').forEach((m, k) => {
 
 // ---------- calculator ----------
 const $ = (id) => document.getElementById(id);
+// ---------- sound map ----------
+const SOUNDS = [["Starting","Battery and starter","A fast, even spin and the engine catches in a second or two.","One click, a string of clicks, or a slow drag.","Charge the battery and measure its voltage.","https://www.youcanic.com/car-noises",[],0],["Starting","Ignition and fuel","It spins and catches.","It spins fast and never fires.","Fault codes first, then spark and fuel pressure.",null,["flooded engin"],0],["Idling","All cylinders","Every beat is the same.","A beat drops out and the idle shakes.","Misfire codes, then swap the coil and see if the code moves with it.",null,["Engine Misfire"],0],["Idling","Lifters and valvetrain","A soft, even tick at most.","A sharp, fast tick from the top of the engine.","Check the oil level before anything else.","https://www.youtube.com/watch?v=ZSRpdY2bjY4",["lifter ticking"],0],["Idling","Rod bearing","Nothing under the hum.","A deep, heavy thud from low in the block, heavier with revs.","Oil pressure, metal glitter in the oil.","https://www.youtube.com/watch?v=Bad9JIBFoOI",["knocking","thrown rod"],1],["Idling","Belt and pulleys","A smooth whirr.","A squeal at startup or when the A/C kicks in, or a steady chirp.","Engine off, look for cracks, glazing and oil on the belt.","https://www.youtube.com/watch?v=AEUe6uKxTv8",["squeaky belt","engine chriping -squealing belt"],0],["Idling","Vacuum hoses","No hiss.","A steady hiss or whistle that changes with the throttle.","Look for a cracked or loose hose, then a shop smoke test.",null,["vacuum leak"],0],["Idling","Exhaust manifold","You only hear the tailpipe.","A tick or puff by the engine, loudest cold, fading as it warms.","Black soot marks around the manifold.","https://www.youtube.com/watch?v=lGB21ctR-L4",[],0],["Idling","Heat shield","Silent.","A tinny buzz that comes and goes at certain rpm.","With the exhaust cold, press on the shield and feel if it moves.","https://www.youtube.com/shorts/lp1SyXDbjmU",[],0],["Idling","Catalytic converter","Silent.","Marbles in a can, from under the middle of the car.","Exhaust cold, tap it with a rubber mallet and listen.","https://www.youtube.com/watch?v=aTCfkeLF-tU",[],0],["Accelerating","Combustion","A clean pull.","Metallic pinging uphill or under load.","Use the octane on the fuel cap, read the knock sensor data.","https://www.youtube.com/watch?v=rFuLwzb_VmE",["pre-ignition"],0],["Accelerating","Transmission and U-joints","Shifts you can't hear.","A whine that changes with the gear, a clunk going into Drive or Reverse.","Fluid level and color, then the mounts.",null,["bad transimision","Universal Joint Failure or Steering Rack Failure"],0],["Driving","Wheel bearing","Tire noise, the same on both sides.","A hum or growl that rises with road speed and changes when you steer gently left and right.","A shop lifts the wheel, spins it and feels for play. Any play means stop driving.","https://www.youtube.com/watch?v=UpsLaSzcAu4",["bad wheal bearing"],0],["Turning","CV joint","Silent with the wheels fully turned.","Click, click, click at low speed in a tight turn.","Look for a torn rubber boot and grease inside the wheel.","https://www.youtube.com/watch?v=zknhHQZQnXo",["bad CV joint","turning front end clicking bad CV axle"],0],["Turning","Power steering","A faint hum at most.","A whine or groan as the wheel turns, even when parked.","Fluid level, then look for the leak.","https://www.youcanic.com/car-noises",["stearing groaning whining low power steering fluid"],0],["Bumps","Sway bar links and bushings","One soft thump from the tires.","A rattle or clunk over every small bump.","Parked, grab the link by hand and shake it.","https://www.youtube.com/watch?v=WCpXrFGZfvY",["clunking over bumps bad stabilizer link noise"],0],["Bumps","Ball joint, control arm, strut mount","The same soft thump.","A deep pop or clunk over bumps and while steering.","A shop checks for play with the wheel off the ground.","https://www.youtube.com/watch?v=aVqLJv15iio",["Suspension Arm fault","Strut Mount Failure"],1],["Braking","Brake pads","A soft, even rub.","A high squeal means the wear tab is touching. Grinding means metal on metal, so stop driving.","Look at the pad thickness through the wheel.","https://www.youtube.com/watch?v=NjGskvmlXOs",["squeaky brake -grinding brake"],0]];
+const DB = 'https://github.com/amrrashed/Sound-Based-Vehicle-Diagnostics-Emergency-Signal-Recognition/tree/main/Datasets/DB1/';
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>';
+$('smap').innerHTML = SOUNDS.map(([w, n, ok, no, ck, u, f, st]) => `<article class="sm" data-w="${w}"><div class="tp"><h4>${n}</h4><span>${w}</span></div>
+  <dl><dt class="ok">Should sound</dt><dd>${ok}</dd><dt class="no">Failing</dt><dd>${no}${st ? ' <span class="stopit">Don\'t keep driving</span>' : ''}</dd><dt class="ck">Cheap check</dt><dd>${ck}</dd></dl>
+  <div class="ls">${u ? `<a class="pl" href="${u}" target="_blank" rel="noopener">${PLAY}Hear it failing</a>` : ''}${f.map((x, k) => `<a href="${DB + encodeURIComponent(x)}" target="_blank" rel="noopener">Clip for your agent${f.length > 1 ? ' ' + (k + 1) : ''}</a>`).join('')}</div></article>`).join('');
+const WHEN = ['All', ...new Set(SOUNDS.map(x => x[0]))];
+$('when').innerHTML = WHEN.map((w, k) => `<button type="button" aria-pressed="${k === 0}" data-w="${w}">${w === 'All' ? 'All noises' : w}</button>`).join('');
+$('when').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#when button').forEach(x => x.setAttribute('aria-pressed', x === b)); document.querySelectorAll('.sm').forEach(c => c.hidden = b.dataset.w !== 'All' && c.dataset.w !== b.dataset.w); });
+// ---------- proof, real cycles of one truck ----------
+[['b', 'broken', 'var(--orange)'], ['h', 'repaired', 'var(--green)']].forEach(([k, n, c]) => {
+  const d = window.PROOF?.[n]; if (!d) return;
+  d.c = d.c.map(x => x.split(' ').map(Number)); const X = (i) => (i / 44 * 360).toFixed(1), Y = (v) => (85 - v / 20 * 34).toFixed(1), P = (a) => a.map((v, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(v)).join('');
+  const avg = d.c[0].map((_, i) => d.c.reduce((p, q) => p + q[i], 0) / d.c.length);
+  $('pf-' + k).innerHTML = d.c.map(a => `<path d="${P(a)}" fill="none" stroke="${c}" stroke-width="1.6" opacity=".42" vector-effect="non-scaling-stroke"/>`).join('') + `<path d="${P(avg)}" fill="none" stroke="#16141F" stroke-width="3" vector-effect="non-scaling-stroke"/>`;
+  $('p' + k + '-r').textContent = d.repeat.toFixed(2); $('p' + k + '-w').textContent = d.weak + '%';
+});
 function calc() {
   const ms = +$('f-ms').value, rpm = +$('f-rpm').value, cyl = +$('f-cyl').value;
   const ords = document.querySelectorAll('.ord');
@@ -500,7 +604,7 @@ function calc() {
   if (!(ms > 0 && rpm > 0 && cyl > 0)) { $('o-n').innerHTML = '–'; $('o-m').textContent = 'Fill in all three'; $('o-math').textContent = ''; return; }
   const hps = 1000 / ms, tps = rpm / 60, ord = hps / tps, fire = cyl / 2;
   let k = 'belt', name = 'Belt drive, the ratio is not tied to the crank or cam';
-  if (Math.abs(ord - 1) <= 0.1) { k = 'bottom'; name = 'Bottom end'; }
+  if (Math.abs(ord - 1) <= 0.1) { k = 'bottom'; name = 'Bottom end, unless the cylinders pull unevenly'; }
   else if (Math.abs(ord - 0.5) <= 0.05) { k = 'valve'; name = 'Valvetrain'; }
   else if (Math.abs(ord - fire) <= 0.08 * fire) { k = 'fire'; name = 'Firing rate'; }
   $('o-n').innerHTML = ord.toFixed(2) + '<small>hit' + (ord.toFixed(2) === '1.00' ? '' : 's') + ' per crank turn</small>';
@@ -512,59 +616,114 @@ function calc() {
 calc();
 
 // ---------- prompt ----------
-const PROMPT = `You are my engine sound analyst. I'll give you phone recordings of my car's engine. Measure the sound the way an NVH engineer would, match the noise to the part that makes it, and tell me in plain words what it is and whether I can keep driving.
+const PROMPT = `You are my car sound mechanic. I'll give you phone recordings of a noise my car makes. Work the way a good shop does. Ask where and when it happens, compare it with how that part should sound and how it sounds when it fails, measure it, and tell me in plain words what it is, whether I can keep driving, and which cheap check comes before any expensive repair.
 
 ##Ground rules
 !- Everything runs locally on my computer. Never upload my recordings anywhere.
 !- Never ask me for passwords, API keys or account logins.
-!- Before you install anything, show me the exact command and what it installs, then wait for my yes.
+!- Before you install or download anything, show me the exact command, what it gets and how big it is, then wait for my yes.
 !- Install only into a new virtual environment inside this folder, and only the packages and models named in this prompt.
-!- Don't run scripts from GitHub repos and don't download release binaries.
+!- From the sound libraries in step 3 take audio files only. Don't run scripts from GitHub repos and don't download release binaries.
 !- Work on copies of my files. Don't delete anything.
 !- Never invent a number. Every number in your report comes from your own measurement or from what I told you.
+!- You have three witnesses, the situation (step 1), the library (step 7) and the measurement (steps 8 and 9). Name a part only when two of them agree. If they don't, the answer is "unclear" and what to record next.
 
 ##What I'll give you
-- 2 or 3 recordings (idle, steady 2,000 rpm, one quick blip of the throttle)
-- the tachometer rpm for each clip
-- the engine (cylinders, gas or diesel), mileage, when the noise shows up (cold, warm, under load) and any warning lights
+- recordings of the noise, 10 to 30 seconds each, with the rpm or the road speed written down
+- if I have it, how it should sound. The quiet side of the same car, an older clip of it, or a healthy car of the same model
+- make, model, year, engine, mileage, warning lights, fault codes, recent repairs and the quote I got from a shop
 
-##Step 1. Setup
-Check that ffmpeg and Python 3.10+ are installed. Propose one virtual environment with numpy, scipy, soundfile, librosa and matplotlib, plus torch and transformers for the models. If an audio MCP server such as earmcp or mimi is already connected, you may use it for spectrograms and tagging instead.
+##Step 1. Ask me like a shop would
+Ask only what I haven't told you yet, in one message.
+- Where is it loudest. Under the hood (top, bottom, belt side), front or rear wheel, left or right, under the floor, behind the dash
+- When does it happen. Starting, idling, accelerating, steady driving, turning, braking, over bumps
+- What does it follow. Engine rpm, road speed, the steering wheel, the brake pedal, or nothing
+- Is it louder cold or warm, and when did it start
+This matters as much as the audio. In the OtoMechanic study the same sound matcher went from 35% to 59% correct once it knew where and when the noise happens.
 
-##Step 2. Clean the audio
-Convert each file to mono 44.1 kHz WAV with ffmpeg. Report the length, peak level and how much of it clips. If a clip is clipped, or mostly wind and talking, tell me how to record it again and stop there.
+##Step 2. Setup
+Check that ffmpeg and Python 3.10+ are installed. Propose one virtual environment with numpy, scipy, soundfile, librosa and matplotlib, plus torch and transformers for the models. If an audio MCP server such as earmcp or mimi is already connected, you may use it for spectrograms and tagging.
 
-##Step 3. Look at it
-Save a spectrogram PNG for each clip (log frequency from 40 Hz to 10 kHz, 2048 window for the overview, then 512 window so single hits show up as vertical stripes). Open the images and describe what you see. Vertical stripes are impacts, steady horizontal lines are whine, belts or the firing note.
+##Step 3. Build the sound library
+Make a folder called library with two parts, healthy and fault, one subfolder per part, and an index.csv with file, part, healthy or fault, and the source link.
+1. Faults, 27 usable clips of 24 faults, 4 MB. The .m4a files in github.com/amrrashed/Sound-Based-Vehicle-Diagnostics-Emergency-Signal-Recognition under Datasets/DB1, one folder per fault. Keep the folder names as they are spelled there. Skip "problem 6", it has no label, and skip "loose exhaust shield" and "muffler running loud exhaust leak", they hold the same recording under two names.
+2. Engines, healthy and faulty. huggingface.co/datasets/RashmiKarunarathne/MyDataSet, phone recordings named healthy, misfire, tappet_issue and belt_issue. Take 12 of each, spread over the whole list, about 50 MB.
+3. Brakes and starting, healthy and faulty. The Car Diagnostics Dataset on Kaggle (malakragaie/car-diagnostics-dataset), 949 clips with normal and worn brakes, normal start, dead battery, bad ignition, normal idle, low oil, power steering and belt. It needs a Kaggle account, so I download it myself and drop it into the library folder. Work without it if it isn't there.
+4. My own healthy clip, if I gave you one. It beats everything above, because it is the same car and the same phone.
+Convert everything to mono 48 kHz WAV and match the loudness. Most of these clips came from phones and YouTube and were labelled by other people, so a match is a lead, never proof.
 
-##Step 4. Tag it
-Run MIT/ast-finetuned-audioset-10-10-0.4593 through the transformers audio-classification pipeline on 1 second windows. List the top labels over time. AudioSet "Engine knocking" means spark knock (metallic pinging under load), not a rod knock, and AudioSet has no rod knock label. Treat tags as hints, never as the verdict.
+##Step 4. Clean my recordings
+Convert to mono 48 kHz WAV. Report the length, the peak level and how much of it clips. Mark speech, wind and music and leave them out of steps 7 and 8. If a clip is mostly wind or badly clipped, tell me how to record it again and stop there.
 
-##Step 5. Find the hits
-Band-pass each clip in three bands, 500 Hz to 2 kHz, 1 to 5 kHz and 5 to 10 kHz. In each band take the envelope (Hilbert or 1 ms RMS), detect onsets, and keep the band where the hits stand highest above the median level. Report the number of hits, the median interval in ms, the spread in ms and hits per second. Confirm the period with the autocorrelation of the envelope.
+##Step 5. Look at it
+Save a spectrogram PNG of each clip (log frequency from 10 Hz to 16 kHz, 2048 window for the overview, 512 for single hits). Open the images and say what you see. Vertical stripes are impacts, a steady line is a whine or a squeal, a line that climbs follows rpm or road speed, a wide haze is a hiss or a leak. Run MIT/ast-finetuned-audioset-10-10-0.4593 on 1 second windows for rough tags. Its "Engine knocking" label means spark knock, not a rod knock, so tags are hints.
 
-##Step 6. Engine speed
-Use the tachometer rpm I gave you. If I didn't give one, find the firing line in the spectrum (firing frequency = rpm / 60 × cylinders / 2) and mark the rpm as estimated.
+##Step 6. How it should sound and how it fails
+Use my answers from step 1 to pick the rows that fit, then compare the recording with both columns.
+?STARTING
+?- Battery and starter. Healthy, a fast even spin and the engine catches in a second or two. Failing, one click, a string of clicks or a slow drag.
+?- Ignition and fuel. Healthy, it catches. Failing, it spins fast and never fires.
+?IDLING
+?- All cylinders. Healthy, every beat is the same. Failing, a beat drops out and the idle shakes.
+?- Lifters and valvetrain. Healthy, a soft even tick at most. Failing, a sharp fast tick from the top, once per two crank turns.
+?- Rod bearing. Healthy, nothing under the hum. Failing, a deep heavy thud from low in the block, once per crank turn, heavier with revs.
+?- Belt, tensioner, alternator, pumps. Healthy, a smooth whirr. Failing, a squeal at startup or when the A/C kicks in, a chirp once per belt turn, a growl from one pulley.
+?- Vacuum hoses. Healthy, no hiss. Failing, a steady hiss or whistle at idle that changes with the throttle.
+?- Exhaust manifold. Healthy, only the tailpipe. Failing, a tick or puff by the engine, loudest cold, fading as the metal warms.
+?- Heat shield and catalytic converter. Healthy, silent. Failing, a tinny buzz at certain rpm, or marbles in a can from under the middle.
+?ACCELERATING
+?- Combustion. Healthy, a clean pull. Failing, metallic pinging uphill or under load.
+?- Transmission and U-joints. Healthy, shifts you can't hear. Failing, a whine that changes with the gear, a clunk going into Drive or Reverse.
+?STEADY DRIVING
+?- Wheel bearing. Healthy, tire noise that is the same on both sides. Failing, a hum or growl that rises with road speed, stays when you lift off the gas, and changes when you steer gently left and right.
+?TURNING
+?- CV joint. Healthy, silent at full lock. Failing, click click click at low speed with the wheels turned.
+?- Power steering. Healthy, a faint hum at most. Failing, a whine or groan as the wheel turns, even when parked.
+?BUMPS
+?- Sway bar links and bushings. Healthy, one soft thump from the tires. Failing, a rattle or clunk over every small bump.
+?- Ball joint, control arm, strut mount. Healthy, the same soft thump. Failing, a deep pop or clunk over bumps and while steering.
+?BRAKING
+?- Brake pads. Healthy, a soft even rub. Failing, a high squeal means the wear tab is touching, grinding means metal on metal.
+If the noise is a rattle that could be loose cargo, trim or a license plate, rule that out first.
 
-##Step 7. Match it to a part
-order = hits per second ÷ (rpm / 60)
-?- 1.0 ± 0.1, crank speed. Bottom end. Rod bearing (deep, heavy, grows with rpm) or piston slap (hollow, loudest cold, fades warm).
-?- 0.5 ± 0.05, camshaft speed. Valvetrain. Lifter or tappet tick, valve lash, rocker.
-?- cylinders ÷ 2, firing rate. Misfire (a beat drops out) or exhaust leak (a sharp puff at every firing).
-?- any other ratio with pitch that follows rpm, a belt driven accessory. Alternator, water pump, idler, tensioner, A/C clutch.
-?- no steady rhythm, only under throttle or load, metallic, detonation (spark knock).
-Check the order on every clip. A real mechanical fault keeps the same order at idle and at 2,000 rpm, so if the order moves, say so.
+##Step 7. Compare with the library
+1. Take the phone out of the sound. Divide each recording by its own average spectrum, tilt it 3 dB down per octave, and keep 80 Hz to 8 kHz. Without this you compare microphones, not cars.
+2. Cut my clip and every library clip into 2 second windows, loop the ones that are shorter, and turn each window into an embedding with laion/clap-htsat-unfused. Average them into one vector per clip.
+3. Test the library before you trust it. For labels with 5 clips or more, hide one clip at a time together with the clips numbered within 10 of it, and let its 5 nearest neighbours vote. Report how often healthy and faulty come out right. Under 75%, the library loses its vote.
+4. Rank the 5 nearest clips to mine by cosine similarity and count their labels. Drop the labels that can't happen in the situation from step 1, a brake squeal is not an answer for a parked car. If the best similarity is under 0.70, my recording is unlike anything in the library, so this witness stays silent.
+5. Healthy against misfire is the weak spot of this library, it mixes them up in both directions. Step 9 decides that one.
+6. How far is it from healthy. Measure that only against my own healthy clip, same car, same phone, same spot, about the same rpm or speed. Other people's healthy cars are for listening, not for measuring distance.
+7. Let me hear it. Save compare.wav with 4 seconds of the closest healthy clip, a short pause, 4 seconds of mine, a pause, 4 seconds of the closest fault. Save one picture with the three spectrograms side by side on the same scale, and mark what mine has that the healthy one doesn't.
 
-##Step 8. Compare with known sounds
-Score each clip with laion/clap-htsat-unfused through the transformers zero-shot-audio-classification pipeline against these labels. "rod knock", "piston slap", "lifter tick", "exhaust leak ticking", "engine misfire", "belt squeal", "spark knock pinging", "healthy engine idle". If I've downloaded reference clips (RashmiKarunarathne/MyDataSet on Hugging Face), compare CLAP embeddings with them too and name the closest ones.
+##Step 8. Count the rhythm
+Band-pass 500 Hz to 2 kHz, 1 to 5 kHz and 5 to 10 kHz, take the envelope, detect the hits and keep the band where they stand highest. Report hits per second and confirm it with the autocorrelation of the envelope. If the two disagree by more than 10 percent, trust the autocorrelation. Then see what turns at that rate.
+?- Engine noise. Crank turns per second = rpm ÷ 60. One hit per turn points to the bottom end, but a valvetrain part that ticks twice per cycle lands there too, so check step 9. One hit per two turns is the valvetrain. Cylinders ÷ 2 hits per turn is the firing rate, an exhaust leak or injectors. Any other ratio that follows rpm on two clips is a belt driven part.
+?- Road noise. Wheel turns per second = speed in km/h ÷ 3.6 ÷ tire circumference in meters, worked out from the tire size. A whole number of clicks or scrapes per wheel turn means something on the wheel, a CV joint, a rotor, a dust shield, a stone in the tread.
+?- A tone. Track it. If it climbs with rpm it is a belt, a pump, an alternator or a turbo. If it climbs with road speed in any gear it is a bearing, a tire or the differential. If it ignores both, it is a leak, a fan or the pedal.
+No tachometer reading, then find the strongest line under 60 Hz at idle and try it as order cylinders ÷ 2 and cylinders ÷ 4, keep the one that gives 500 to 900 rpm, and mark it as estimated. A line at exactly 50 or 60 Hz that never moves is mains hum.
 
-##Step 9. Report
+##Step 9. Engine noise only, do all cylinders pull evenly
+A weak cylinder hides from the hit count. Use 2 to 5 steady seconds of idle.
+1. Band-pass from 8 Hz to 1.5 × the firing frequency, follow the main line with a 0.8 second window and cut the sound into 720 degree cycles by its phase. Scale every cycle to the same RMS.
+2. Measure repeat (the RMS of the average of 8 cycles, 1.00 means identical), the weakest pulse as a percent of the strongest, for both halves of the stretch, and the strongest half order (0.5, 1 or 1.5) in dB against the main line.
+?- EVEN when two of three hold. Repeat 0.90 or more, weakest pulse 80% or more in both halves, half orders below -18 dB.
+?- UNEVEN when two of three hold. Repeat under 0.80, weakest pulse under 75% in both halves, half orders above -15 dB. Plug, coil, injector, a collapsed lifter, a worn cam lobe or a leaking valve.
+?- UNCLEAR otherwise, and whenever the speed drifts more than 5 percent or the main line stands less than 10 dB above the floor.
+These limits come from one V8 recorded broken and again after the repair, so a healthy clip of my own engine beats them. Never name a cylinder number from sound, that takes a misfire code.
+
+##Step 10. Try to prove yourself wrong
+- Repeat steps 7 and 8 on a different stretch. If the result changes, confidence is low.
+- Name the second most likely part and the one thing that speaks against it.
+- Healthy cars tick, hum and click too. If the 5 nearest clips are mostly healthy and nothing in step 8 or 9 stands out, say "this sounds healthy" and don't look for a part to blame.
+
+##Step 11. Report
 Write it for a driver, not an engineer.
-- What it is, in one line
-- How sure you are (high, medium or low) and why
-- The numbers behind it (hits, interval, order, rpm) and the spectrogram that shows it
-- Can I keep driving. If it's the bottom end, or the oil pressure light comes on, the answer is stop and tow it.
-- Three checks by hand that would confirm it (oil level and pressure, metal glitter in the oil or filter, a stethoscope on the area, a shop cylinder balance test)
+- What it is, in one line, and how sure you are. High needs all three witnesses, and a witness with nothing to compare counts as silent
+- How it should sound, how mine sounds, and the difference, with compare.wav and the picture
+- A table with the top 3 suspects and what each witness says about them
+- Can I keep driving. Stop and tow it for a deep engine knock, an oil pressure light, grinding brakes, a ball joint or wheel with play, or if any of these is still on the list
+- The checks that confirm it, cheapest first. Things I can look at, then things a shop measures. No hands near a moving belt or fan, and nobody goes under a car that stands only on a jack
+- If I gave you a repair quote, go through it line by line. What the sound supports, what it says nothing about, and which check to ask for before I pay
 - What to tell the shop, word for word
 - What the audio can't prove
 
